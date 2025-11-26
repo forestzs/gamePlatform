@@ -1,74 +1,82 @@
 # Twitch Game Web App
 
-A full-stack game streaming web application that allows users to browse Twitch streams, videos, and clips through the official Twitch APIs. The project focuses on clean backend architecture, secure authentication, and cloud deployment on AWS.
+Twitch Game Web App is a backend-focused game streaming platform that integrates with the official Twitch APIs. It allows users to browse live streams, videos, and clips, with secure authentication and production-ready deployment on AWS.
+
+---
 
 ## Features
 
-- Browse 1000+ Twitch live streams, videos, and clips via integrated Twitch APIs
-- Secure authentication with Spring Security and MySQL-backed user storage
-- Role-based access control for different user types (e.g., viewer vs. creator)
-- RESTful APIs for fetching stream lists, details, and user-specific content
-- 50+ unit and integration tests with 90%+ coverage to prevent regressions
-- Production deployment on AWS with logging and monitoring
+- Browse Twitch live streams, VODs, and clips via Twitch API integration  
+- Secure authentication with Spring Security and MySQL-backed user accounts  
+- Role-based access control for different user types (e.g., viewer / admin)  
+- RESTful APIs for listing streams, videos, and clips  
+- 50+ unit and integration tests with high coverage to prevent regressions  
+- AWS-based deployment with logs and metrics for monitoring  
+
+---
 
 ## Tech Stack
 
 **Backend**
 
-- Java, Spring Boot
-- Spring Security
-- JPA / MySQL
-- JUnit for unit & integration tests
-- Twitch API SDK / HTTP client
+- Java, Spring Boot  
+- Spring Security  
+- Spring Data JPA / MySQL  
+- JUnit (unit & integration tests)  
+- Twitch API (HTTP client + OAuth)
 
 **Infrastructure**
 
-- AWS App Runner for backend deployment
-- Amazon Aurora RDS (MySQL compatible)
-- Amazon ECR for container images
-- Amazon CloudWatch for logs and metrics
-- IAM roles and security groups for secure access
+- AWS App Runner / ECS (containerized backend)  
+- Amazon Aurora RDS (MySQL compatible)  
+- Amazon ECR for container images  
+- Amazon CloudWatch for logs & metrics  
+- IAM roles & security groups for secure access  
 
-**Frontend (if applicable)**
+**Frontend (Optional)**
 
-- React / Vanilla JS (depending on your actual implementation)
-- Axios / Fetch for API calls
-- HTML5 / CSS3
+- React / Vanilla JS  
+- Axios / Fetch for API calls  
+- HTML5 / CSS3  
+
+---
 
 ## Architecture Overview
 
 - **Authentication & Authorization**  
-  - Spring Security handles login, JWT/session-based auth, and role-based access control.
-  - User accounts and roles are stored in MySQL.
+  - Spring Security for login and session/JWT-based authentication.  
+  - User accounts, roles, and permissions stored in MySQL.  
 
 - **Twitch Integration Layer**  
-  - A dedicated service layer calls the Twitch APIs.
-  - Supports pagination, filtering, and mapping API responses to internal DTOs.
+  - Dedicated service layer to call Twitch APIs with an HTTP client.  
+  - Manages OAuth tokens with Twitch client ID and secret.  
+  - Supports pagination, filtering, and mapping Twitch responses to internal DTOs.  
 
 - **REST API**  
-  - `/api/streams` – list and filter streams
-  - `/api/videos` – browse VODs
-  - `/api/clips` – list popular clips
-  - Protected endpoints for authenticated users where needed.
+  - `/api/streams` – list and filter live streams  
+  - `/api/videos` – browse VODs  
+  - `/api/clips` – list popular clips  
+  - Protected endpoints for authenticated users (e.g. favorites / personalized feeds)  
 
 - **Testing**  
-  - 50+ unit and integration tests.
-  - 90%+ coverage on core services and controllers to avoid regressions during future feature additions.
+  - JUnit-based unit and integration tests.  
+  - High coverage on core services and controllers to ensure stability during refactors.  
 
-## Getting Started
+---
 
-### Prerequisites
+## Project Structure
 
-- JDK 17+
-- Maven or Gradle
-- MySQL database
-- Twitch Developer account & client credentials
-- AWS account (for real deployment)
-
-### Local Setup
-
-1. Clone the repository:
-
-   ```bash
-   git clone https://github.com/<your-username>/gamePlatform.git
-   cd gamePlatform
+```text
+gamePlatform/
+├── src/
+│   ├── main/java/com/yourorg/twitch/
+│   │   ├── TwitchApplication.java
+│   │   ├── config/        # Security, Twitch API config, etc.
+│   │   ├── controller/    # REST controllers (streams, videos, clips, auth)
+│   │   ├── dto/           # Data transfer objects
+│   │   ├── entity/        # User, Role, etc.
+│   │   ├── repository/    # Spring Data JPA repositories
+│   │   └── service/       # Business logic & Twitch API integration
+│   └── main/resources/
+│       └── application.yml
+└── pom.xml
